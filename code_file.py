@@ -245,3 +245,57 @@ if st.button("Generate Recipe"):
 
 st.markdown("---")
 st.caption("Built with ❤️ — tweak ingredient lists in the script to expand the database.")
+# --- Creative Additions: Cuisine Suggestion and Fun Fact ---
+
+CUISINE_MAP = {
+    "rice": "Asian",
+    "quinoa": "South American",
+    "pasta": "Italian",
+    "paneer": "Indian",
+    "chicken": "Global",
+    "tofu": "Asian",
+    "lentils": "Indian",
+    "bread": "European",
+    "oats": "American",
+    "fish": "Mediterranean",
+    "beans": "Mexican"
+}
+
+INGREDIENT_FUN_FACTS = {
+    "rice": "Rice feeds more people worldwide than any other crop.",
+    "quinoa": "Quinoa contains all nine essential amino acids—unique among grains!",
+    "pasta": "Pasta was first recorded in Sicily around 1154.",
+    "paneer": "Paneer is a staple protein source in many Indian vegetarian diets.",
+    "chicken": "It’s believed that chicken farming began around 8000 years ago.",
+    "tofu": "Tofu originated in China over 2000 years ago.",
+    "lentils": "Lentils have been found in archaeological sites dating back to 8000 B.C.",
+    "bread": "Bread is one of the earliest prepared foods.",
+    "oats": "Oats are prized for their cholesterol-lowering effects.",
+    "fish": "Omega-3s in fish are great for heart health!",
+    "beans": "Some beans can help fix nitrogen in the soil!",
+}
+
+def suggest_cuisine(ingredients):
+    for ing in ingredients:
+        if ing in CUISINE_MAP:
+            return CUISINE_MAP[ing]
+    return "Fusion"
+
+
+def get_fun_fact(ingredients):
+    for ing in ingredients:
+        if ing in INGREDIENT_FUN_FACTS:
+            return INGREDIENT_FUN_FACTS[ing]
+    return "Food connects cultures and brings joy to meals!"
+
+# ---------------------------------------------
+
+# ... inside your st.button("Generate Recipe"): section, after generating working_ings:
+
+if working_ings:
+    cuisine = suggest_cuisine(working_ings)
+    st.info(f"🌏 **Suggested Cuisine:** {cuisine}")
+    fact = get_fun_fact(working_ings)
+    st.info(f"💡 **Did you know?** {fact}")
+
+# (The rest of your recipe display continues as before)
